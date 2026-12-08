@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="La tua sfida quotidiana di calisthenics: trazioni, dip e piegamenti.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101116'/%3E%3Ctext x='50' y='69' font-size='62' text-anchor='middle' fill='%23ffc629'%3E%E2%9C%8A%3C/text%3E%3C/svg%3E">
+  <title>Calisthenics Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Calisthenics Challenge, home" id="homeBrand">
+        <span class="brand-mark">C</span>
+        <span>CALISTHENICS <b>CHALLENGE</b></span>
+      </a>
+      <button class="icon-button" id="settingsOpen" aria-label="Impostazioni" title="Impostazioni">⚙</button>
+    </header>
+
+    <main>
+      <section class="view active" id="dashboardView">
+        <div class="greeting-row">
+          <div>
+            <p class="eyebrow" id="todayLabel">LA TUA SFIDA DI OGGI</p>
+            <h1>Un'altra rep.<br><span>Un passo avanti.</span></h1>
+          </div>
+          <div class="streak-chip"><span>🔥</span><strong id="streakCount">0</strong><small>giorni</small></div>
+        </div>
+
+        <section class="daily-card">
+          <div class="daily-card-head">
+            <div class="target-icon">◎</div>
+            <div><p>Obiettivo totale di oggi</p><strong id="totalProgressText">0 / 150</strong></div>
+            <span class="percent" id="totalPercent">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="totalProgressBar"></div></div>
+          <p class="daily-foot" id="dailyFoot">Ogni ripetizione conta. Inizia adesso.</p>
+        </section>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">IL TUO ALLENAMENTO</p><h2>Le tue attività</h2></div>
+          <button class="text-button" id="editGoals">Modifica obiettivi</button>
+        </div>
+
+        <div class="activity-grid" id="activityGrid">
+          <button class="activity-card pull" data-activity="pullups">
+            <div class="activity-art" aria-hidden="true">
+              <svg viewBox="0 0 160 110"><path class="bar" d="M25 25H135"/><path class="limb" d="M67 40L48 25M93 40L112 25M67 40L93 40M72 40L65 75M88 40L96 75"/><circle class="head" cx="80" cy="29" r="9"/><path class="body" d="M68 40Q80 34 92 40L96 68Q80 77 64 68Z"/><path class="limb" d="M65 75L59 94M96 75L102 94"/></svg>
+            </div>
+            <div class="activity-name">Trazioni</div>
+            <div class="activity-count"><strong id="pullupsCount">0</strong><span>/ <i id="pullupsGoal">50</i> rep</span></div>
+            <div class="mini-track"><i id="pullupsBar"></i></div>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="activity-card dip" data-activity="dips">
+            <div class="activity-art" aria-hidden="true">
+              <svg viewBox="0 0 160 110"><path class="bar" d="M34 28V94M126 28V94M34 48H126"/><circle class="head" cx="80" cy="27" r="9"/><path class="body" d="M69 39Q80 34 91 39L94 67Q80 74 66 67Z"/><path class="limb" d="M69 43L49 48L42 61M91 43L111 48L118 61M70 67L62 91M90 67L98 91"/></svg>
+            </div>
+            <div class="activity-name">Dip</div>
+            <div class="activity-count"><strong id="dipsCount">0</strong><span>/ <i id="dipsGoal">40</i> rep</span></div>
+            <div class="mini-track"><i id="dipsBar"></i></div>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="activity-card push" data-activity="pushups">
+            <div class="activity-art" aria-hidden="true">
+              <svg viewBox="0 0 160 110"><path class="floor" d="M20 88H140"/><circle class="head" cx="119" cy="36" r="8"/><path class="body" d="M49 58Q78 48 111 42L119 51Q85 69 52 72Z"/><path class="limb" d="M54 65L36 86M82 61L72 87M111 48L126 82M47 70L35 86"/></svg>
+            </div>
+            <div class="activity-name">Piegamenti</div>
+            <div class="activity-count"><strong id="pushupsCount">0</strong><span>/ <i id="pushupsGoal">60</i> rep</span></div>
+            <div class="mini-track"><i id="pushupsBar"></i></div>
+            <span class="card-arrow">↗</span>
+          </button>
+        </div>
+
+        <section class="quote-card">
+          <span class="quote-star">✦</span>
+          <div><strong>La costanza batte l'intensità.</strong><p>Fai del tuo meglio, una ripetizione alla volta.</p></div>
+        </section>
+
+        <section class="stats-preview">
+          <div class="section-heading"><div><p class="eyebrow">COSTANZA</p><h2>Questa settimana</h2></div><button class="text-button" id="openStats">Dettagli</button></div>
+          <div class="week-bars" id="weekBars"></div>
+        </section>
+      </section>
+
+      <section class="view" id="exerciseView">
+        <button class="back-button" id="backHome">← <span>Torna alla sfida</span></button>
+        <div class="exercise-title"><p class="eyebrow">OGGI È IL TUO MOMENTO</p><h1 id="exerciseName">Trazioni</h1></div>
+        <div class="hero-illustration" id="exerciseIllustration"></div>
+        <div class="rep-display"><strong id="exerciseCount">0</strong><span>/ <b id="exerciseGoal">50</b></span></div>
+        <p class="goal-caption">RIPETIZIONI COMPLETATE OGGI</p>
+        <div class="exercise-progress"><div id="exerciseProgressBar"></div></div>
+        <p class="encouragement" id="exerciseEncouragement">Si comincia. Sei più vicino di quanto pensi.</p>
+        <button class="add-rep-button" id="addRep"><span class="plus">+</span><span>AGGIUNGI <b>1 REP</b></span></button>
+        <button class="undo-button" id="undoRep">↶ Annulla l'ultima ripetizione</button>
+      </section>
+
+      <section class="view" id="statsView">
+        <button class="back-button" id="statsBack">← <span>Torna alla sfida</span></button>
+        <p class="eyebrow">IL TUO PERCORSO</p><h1>Statistiche</h1>
+        <div class="stats-total"><span>Ripetizioni di oggi</span><strong id="statsToday">0</strong></div>
+        <div class="stats-total"><span>Totale registrato</span><strong id="statsAllTime">0</strong></div>
+        <h2 class="subheading">Ultimi 7 giorni</h2>
+        <div class="week-bars large" id="statsWeekBars"></div>
+        <div class="personal-record"><span>🏆</span><div><strong>La tua sfida, il tuo ritmo</strong><p>Ogni giorno puoi superare il tuo record personale.</p></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item selected" id="navHome"><span>⌂</span>Home</button>
+      <button class="nav-item" id="navStats"><span>▥</span>Statistiche</button>
+      <button class="nav-item" id="navSettings"><span>⚙</span>Obiettivi</button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="goalsModal" role="dialog" aria-modal="true" aria-labelledby="goalsTitle">
+    <div class="modal">
+      <button class="modal-close" data-close="goalsModal" aria-label="Chiudi">×</button>
+      <p class="eyebrow">PERSONALIZZA LA SFIDA</p><h2 id="goalsTitle">I tuoi obiettivi</h2>
+      <p class="modal-intro">Imposta quante ripetizioni vuoi completare ogni giorno.</p>
+      <label class="goal-input pull-label">Trazioni <input type="number" min="1" max="9999" id="goalPullups" value="50"></label>
+      <label class="goal-input dip-label">Dip <input type="number" min="1" max="9999" id="goalDips" value="40"></label>
+      <label class="goal-input push-label">Piegamenti <input type="number" min="1" max="9999" id="goalPushups" value="60"></label>
+      <button class="primary-button" id="saveGoals">Salva obiettivi</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

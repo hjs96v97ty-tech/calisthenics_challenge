@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "Calisthenics Challenge",
+  "short_name": "Calisthenics",
+  "description": "La tua sfida quotidiana: trazioni, dip e piegamenti.",
+  "lang": "it-IT",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0c10",
+  "theme_color": "#101116",
+  "categories": ["fitness", "health", "lifestyle"]
+}
