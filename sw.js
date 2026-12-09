@@ -1,4 +1,4 @@
-const CACHE_NAME = "calisthenics-challenge-v1";
+const CACHE_NAME = "calisthenics-challenge-v2";
 const APP_FILES = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json"];
 
 self.addEventListener("install", event => {
